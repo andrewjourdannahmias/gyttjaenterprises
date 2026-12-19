@@ -31,9 +31,14 @@ for name in ['index.html', '404.html']:
     text = (ROOT / name).read_text()
     page = Page()
     page.feed(text)
-    assert page.csp and "script-src 'self'" in page.csp
+    assert page.csp
+    directives = {d.split()[0]: d.split()[1:] for d in page.csp.split(';') if d.strip()}
+    # Own scripts plus the Cloudflare Web Analytics beacon only; no inline or eval.
+    assert directives.get('script-src') == ["'self'", 'https://static.cloudflareinsights.com']
     assert "'unsafe-inline'" not in page.csp and "'unsafe-eval'" not in page.csp
-    assert "connect-src 'none'" in page.csp and "form-action 'none'" in page.csp
+    # Same-origin only: the beacon reports to this site's /cdn-cgi/rum.
+    assert directives.get('connect-src') == ["'self'"]
+    assert directives.get('form-action') == ["'none'"]
     assert '<style' not in text and '<script>' not in text
     assert set(page.fragments) <= page.ids, 'Broken page anchor'
     if name == 'index.html':
