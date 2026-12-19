@@ -6,7 +6,7 @@ Security fixes apply to the latest version on the `main` branch and the current 
 
 ## Report a vulnerability
 
-Use [GitHub's private vulnerability reporting form](https://github.com/andrewjourdan/gyttjaenterprises/security/advisories/new). If that form is unavailable, email inquiry@gyttjaenterprises.com with the subject "Security report: Gyttja Enterprises".
+Use [GitHub's private vulnerability reporting form](https://github.com/andrewjourdannahmias/gyttjaenterprises/security/advisories/new). If that form is unavailable, email inquiry@gyttjaenterprises.com with the subject "Security report: Gyttja Enterprises".
 
 Please include the affected URL or file, steps to reproduce, expected and observed behavior, and potential impact. Remove credentials and personal data from screenshots and examples. Do not publish security details in a public issue.
 
