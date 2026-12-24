@@ -1,5 +1,6 @@
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import xml.etree.ElementTree as ET
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -39,6 +40,9 @@ for name in ['index.html', '404.html']:
     # Same-origin only: the beacon reports to this site's /cdn-cgi/rum.
     assert directives.get('connect-src') == ["'self'"]
     assert directives.get('form-action') == ["'none'"]
+    # Fonts are self-hosted: no visitor IP addresses go to Google Fonts.
+    assert directives.get('style-src') == ["'self'"] and directives.get('font-src') == ["'self'"]
+    assert 'fonts.googleapis.com' not in text and 'fonts.gstatic.com' not in text
     assert '<style' not in text and '<script>' not in text
     assert set(page.fragments) <= page.ids, 'Broken page anchor'
     if name == 'index.html':
@@ -49,4 +53,9 @@ assert [e.text for e in sitemap.findall('.//{*}loc')] == ['https://gyttjaenterpr
 assert 'Sitemap: https://gyttjaenterprises.com/sitemap.xml' in (ROOT/'robots.txt').read_text()
 for name in ['styles.css', 'site.js', 'SECURITY.md']:
     assert (ROOT/name).read_text().strip()
-print('HTML, asset, security-policy, anchor and sitemap checks passed.')
+assert '<link rel="stylesheet" href="/fonts/fonts.css">' in (ROOT/'index.html').read_text()
+font_css = ROOT/'fonts'/'fonts.css'
+font_files = re.findall(r"url\('([^']+)'\)", font_css.read_text())
+assert font_files and all((font_css.parent/f).is_file() for f in font_files), 'fonts/fonts.css points to a missing font file'
+assert re.search(r'^\s*cp -r --parents fonts _site/$', (ROOT/'.github/workflows/publish-pages.yml').read_text(), re.M), 'publish-pages.yml must publish the fonts folder'
+print('HTML, asset, self-hosted font, security-policy, anchor and sitemap checks passed.')

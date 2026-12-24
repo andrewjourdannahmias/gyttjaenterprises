@@ -16,7 +16,7 @@ The maintainer will review reports as availability permits. No response deadline
 
 This repository contains a static website with client-side JavaScript and no application database, account system, or server-side contact endpoint. The quote form opens a draft in the visitor's email application.
 
-Report issues in this site's code or configuration here. Report issues in GitHub, Google Fonts, or linked research sites to those providers. Test only resources you own or are authorized to test; avoid disruption and access to other people's information.
+Report issues in this site's code or configuration here. Report issues in GitHub or linked research sites to those providers. Test only resources you own or are authorized to test; avoid disruption and access to other people's information.
 
 ## Maintainer guidance
 
