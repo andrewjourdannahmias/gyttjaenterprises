@@ -29,7 +29,7 @@ Open http://localhost:8000. Stop the server with Ctrl+C.
 
 ## Deployment
 
-GitHub Pages publishes the root of the `main` branch at https://gyttjaenterprises.com/. Changes pushed to `main` trigger a Pages deployment; check the Actions tab for the result. HTTPS enforcement is enabled in repository Settings → Pages.
+Changes pushed to `main` trigger a GitHub Pages deployment of the root of the `main` branch; check the Actions tab for the result. Visitors to https://gyttjaenterprises.com/ are served through Cloudflare from a separate copy of this repository, so update that copy after merging. HTTPS enforcement is enabled in repository Settings → Pages.
 
 Keep `CNAME`, the canonical URL in `index.html`, `sitemap.xml`, and the sitemap URL in `robots.txt` consistent when changing the domain. Add new standalone public HTML pages to the sitemap; section links such as `#products` are not separate pages.
 
