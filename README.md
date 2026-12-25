@@ -58,3 +58,7 @@ Use a focused pull request with a description of the change and relevant verific
 ## Rights
 
 No open-source license is granted by this repository. Referenced research remains subject to its original owners' terms.
+
+## Protecting unpublished work
+
+See the [rights notice](LICENSE) for reuse and attribution terms. Keep unpublished plans, pricing, partner negotiations and other confidential details out of website files, commit history, issues and pull requests. Use access-controlled storage and agree on confidentiality terms before sharing sensitive details. A copyright notice does not make public information confidential.
